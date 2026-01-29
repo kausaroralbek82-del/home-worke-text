@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Character Counter</title>
+
+    <style>
+      body {
+        background: #0f1117;
+        font-family: Arial;
+        display: flex;
+        justify-content: center;
+        padding-top: 40px;
+        color: white;
+      }
+
+      .box {
+        width: 600px;
+      }
+
+      textarea {
+        width: 100%;
+        height: 140px;
+        background: #1b1f2a;
+        border: none;
+        outline: none;
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 16px;
+      }
+
+      .stats {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .card {
+        flex: 1;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 18px;
+      }
+
+      .char {
+        background: #b38bff;
+      }
+      .word {
+        background: #ffb703;
+        color: black;
+      }
+      .sent {
+        background: #ff7a59;
+      }
+
+      h2 {
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <h2>Analyze your text in real-time</h2>
+
+      <textarea id="text" placeholder="Type here..."></textarea>
+
+      <div class="stats">
+        <div class="card char">
+          <div id="chars">0</div>
+          Characters
+        </div>
+
+        <div class="card word">
+          <div id="words">0</div>
+
+          Words
+        </div>
+
+        <div class="card sent">
+          <div id="sentences">0</div>
+          Sentences
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const text = document.getElementById("text");
+      const chars = document.getElementById("chars");
+      const words = document.getElementById("words");
+      const sentences = document.getElementById("sentences");
+
+      text.oninput = () => {
+        let value = text.value;
+
+        chars.innerText = value.length;
+
+        let wordCount =
+          value.trim() === "" ? 0 : value.trim().split(/\s+/).length;
+
+        words.innerText = wordCount;
+
+        let sentenceCount =
+          value.trim() === ""
+            ? 0
+            : value.split(/[.!?]+/).filter((s) => s.trim() !== "").length;
+
+        sentences.innerText = sentenceCount;
+      };
+    </script>
+  </body>
+</html>
